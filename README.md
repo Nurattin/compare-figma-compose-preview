@@ -1,20 +1,20 @@
 # Figma ↔ Compose Preview
 
-Скилл для Codex, который сравнивает PNG из Figma с реальным компонентом Jetpack Compose. Агент проверяет тексты, состояние и ширину компонента, рендерит выбранный Preview и собирает отчёт. По умолчанию реализация компонента остаётся без изменений.
+A Codex skill that compares a Figma PNG export with a Jetpack Compose component. Codex matches the text, component state, and viewport width, then renders the selected preview and generates a visual report. By default, it leaves your component code unchanged.
 
-## Пример сравнения
+## Example comparison
 
 | Figma | Diff ×3 | Compose Preview |
 | :---: | :---: | :---: |
-| ![Эталон с фиолетовой кнопкой](docs/reference-normalized.png) | ![Выделены контуры текста и фон кнопки](docs/diff.png) | ![Текст смещён вправо, кнопка бирюзовая](docs/actual-normalized.png) |
+| ![Reference card with a purple button](docs/reference-normalized.png) | ![Pixel diff highlighting the text outlines and button background](docs/diff.png) | ![Preview with text shifted right and a teal button](docs/actual-normalized.png) |
 
-В Preview название и категория сдвинуты на **8 dp вправо**, а кнопка стала **бирюзовой**. На Diff видны двойные контуры букв и заливка кнопки. Наушники, цена и знак «+» совпадают, поэтому эти области чёрные.
+In the preview, the product name and category sit **8 dp farther to the right**, and the button changes **from purple to teal**. The diff highlights both changes. The headphones, price, and plus sign appear black because their pixels match.
 
-Оба изображения созданы специально для демонстрации. Diff рассчитан скриптом [build_report.py](scripts/build_report.py) при ширине 360 dp и масштабе ×2.
+Both cards are mockups created for this example. [build_report.py](scripts/build_report.py) generated the diff from two 360 dp wide images at 2× scale.
 
-## Установка
+## Installation
 
-Выполните в окружении, где Codex запускает Python.
+Run these commands in the environment where Codex runs Python.
 
 ```sh
 git clone https://github.com/Nurattin/compare-figma-compose-preview.git ~/.agents/skills/compare-figma-compose-preview
@@ -22,18 +22,18 @@ python3 -m pip install 'Pillow>=9.1'
 android preview render --help
 ```
 
-Для рендера нужен Android-проект с Compose и Android CLI с командой `preview render`. Если команда недоступна, агент может использовать уже настроенный в проекте рендерер скриншотов.
+Rendering requires an Android project with Jetpack Compose and an Android CLI that supports `preview render`. If the command is unavailable, Codex can use a screenshot renderer already configured in your project.
 
-## Пример запроса
+## Example prompt
 
-Приложите PNG и укажите имя компонента, ширину фрейма и масштаб экспорта.
+Attach a PNG and specify the component name, frame width, and export scale.
 
-> $compare-figma-compose-preview Сравни ProductCard с приложенным PNG. Ширина 360 dp, экспорт ×2, светлая тема. Покажи отличия в отступах и цветах.
+> $compare-figma-compose-preview Compare ProductCard with the attached PNG. The frame is 360 dp wide, exported at 2× in light mode. Highlight differences in spacing and colors.
 
-## Как читать результат
+## Reading the report
 
-В `comparison.png` слева находится эталон, по центру — разница RGB с усилением ×3, справа — Preview. Чёрные области совпадают. Пурпурный показывает участок, который есть только на одном изображении. Небольшие контуры вокруг букв могут появиться из-за сглаживания.
+`comparison.png` shows the reference on the left, the pixel diff in the middle, and the preview on the right. The diff amplifies absolute RGB differences by a factor of three. Black pixels match. Magenta marks areas present in only one image. Anti-aliasing can produce faint outlines around text.
 
-Автономный `report.html` содержит изображения, размеры и параметры сравнения. Если масштаб неизвестен, агент может ограничиться визуальной оценкой.
+The standalone `report.html` includes the images, dimensions, and comparison settings. If Codex cannot determine the scale, it may provide a visual assessment without a pixel diff.
 
-[Инструкция для агента и запуск скрипта вручную](SKILL.md)
+[Agent instructions and manual script usage (in Russian)](SKILL.md)
